@@ -11,8 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('empresa_representantes', function (Blueprint $table) {
+        Schema::create('coordinaciones', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('area_id');
+            $table->foreign('area_id')->references('id')->on('areas');
+            $table->string('coordinacion',255);
+            $table->unsignedBigInteger('estatus_id');
+            $table->foreign('estatus_id')->references('id')->on('estatus');
             $table->timestamps();
         });
     }
@@ -22,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('empresa_representantes');
+        Schema::dropIfExists('coordinaciones');
     }
 };

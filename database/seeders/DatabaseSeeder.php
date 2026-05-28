@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Estatu;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -18,12 +19,20 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'dni'        =>  'V00000000',
+            'name'       => 'admin',
+            'last_name'  => 'admin',
+            'phone'      => '04261234567',
+            'email'      => 'admin@admin.com',
+            'password'   => '123456789',
+            'status_id'  => 1
         ]);
 
-        $this->call([
-            TipoEmpresa::class,
-        ]);
+        $this->call([EstatusSeeder::class,
+                     AreasSeeder::class,
+                     CoordinacionesSeeder::class,
+                     Estatus_ProcedimientosSeeder::class,
+                    ]);
+
     }
 }

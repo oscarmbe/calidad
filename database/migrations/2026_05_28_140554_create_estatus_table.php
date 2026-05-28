@@ -11,8 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('grupos_empresariales', function (Blueprint $table) {
+        Schema::create('estatus', function (Blueprint $table) {
             $table->id();
+            $table->string('estatu',50);
             $table->timestamps();
         });
     }
@@ -22,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('grupos_empresariales');
+        Schema::dropIfExists('estatus');
     }
 };

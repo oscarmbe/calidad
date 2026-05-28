@@ -11,10 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('tipo_empresas', function (Blueprint $table) {
-            $table->id('id');
-            $table->string('tipo_empresa', 50);
-            $table->integer('estatus')->default(1);
+        Schema::create('areas', function (Blueprint $table) {
+            $table->id();
+            $table->string('area',255);
+            $table->unsignedBigInteger('estatus_id');
+            $table->foreign('estatus_id')->references('id')->on('estatus');
+            $table->timestamps();
         });
     }
 
@@ -23,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('tipo_empresas');
+        Schema::dropIfExists('areas');
     }
 };
