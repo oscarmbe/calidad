@@ -60,6 +60,13 @@ return [
             'report' => false,
         ],
 
+        'sacs_procedimientos' => [
+                'driver' => 'local',
+                'root' => '/var/sacs/procedimientos', // 🟢 La ruta absoluta en tu servidor
+                'url' => '/sacs-pdfs', // Ruta web ficticia que crearemos más abajo
+                'visibility' => 'public',
+            ],
+
     ],
 
     /*

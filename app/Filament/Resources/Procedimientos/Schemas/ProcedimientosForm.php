@@ -72,7 +72,7 @@ class ProcedimientosForm
                 FileUpload::make('pdf_path')
                     ->label('Documento PDF')
                     ->acceptedFileTypes(['application/pdf']) //Restringe solo a PDFs
-                    ->directory('procedimientos/pdfs')       //Carpeta dentro de storage/app/public
+                    ->disk('sacs_procedimientos')      //configuracion dentro de config/filesystems.php
                     ->preserveFilenames(false)                    //Mantiene el nombre original del archivo (opcional)
                     ->maxSize(5120)                         //Tamaño máximo en KB (ej. 5 MB)
                     ->required()                             //Quítalo si el PDF no es obligatorio
