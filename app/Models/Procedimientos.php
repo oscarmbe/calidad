@@ -9,6 +9,7 @@ class Procedimientos extends Model
     protected $table = 'procedimientos';
     protected $fillable = [
         'user_id',
+        'area_id',
         'coordinacion_id',
         'n_procedimiento',
         'procedimiento',

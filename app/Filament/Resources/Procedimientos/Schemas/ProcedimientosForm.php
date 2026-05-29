@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Procedimientos\Schemas;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\FileUpload;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Auth; 
 use App\Models\Areas;
@@ -49,13 +50,34 @@ class ProcedimientosForm
                     ->placeholder('Primero seleccione un área')
                     ->disabled(fn ($get) => !$get('area_id')), 
 
-
                 TextInput::make('n_procedimiento')
                     ->required(),
                 TextInput::make('procedimiento')
                     ->required(),
-                DateTimePicker::make('fecha_vigencia'),
-                DateTimePicker::make('fecha_revision'),
+
+                DateTimePicker::make('fecha_vigencia')
+                    ->native(false)
+                    ->displayFormat('d-m-Y')
+                    ->format('Y-m-d H:i:s')
+                    ->required()
+                    ->placeholder('Seleccione una fecha'),
+
+                DateTimePicker::make('fecha_revision')
+                    ->native(false)
+                    ->displayFormat('d-m-Y')
+                    ->format('Y-m-d H:i:s')
+                    ->required()
+                    ->placeholder('Seleccione una fecha'),
+
+                FileUpload::make('pdf_path')
+                    ->label('Documento PDF')
+                    ->acceptedFileTypes(['application/pdf']) //Restringe solo a PDFs
+                    ->directory('procedimientos/pdfs')       //Carpeta dentro de storage/app/public
+                    ->preserveFilenames(false)                    //Mantiene el nombre original del archivo (opcional)
+                    ->maxSize(5120)                         //Tamaño máximo en KB (ej. 5 MB)
+                    ->required()                             //Quítalo si el PDF no es obligatorio
+                    ->columnSpanFull(),
+
                 TextInput::make('estatus_procedimiento_id')
                     ->default(1)
                     ->required()

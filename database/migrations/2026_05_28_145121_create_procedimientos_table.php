@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->references('id')->on('users');
+            $table->unsignedBigInteger('area_id');
+            $table->foreign('area_id')->references('id')->on('areas');
             $table->unsignedBigInteger('coordinacion_id');
             $table->foreign('coordinacion_id')->references('id')->on('coordinaciones');
             $table->string('n_procedimiento', 30);

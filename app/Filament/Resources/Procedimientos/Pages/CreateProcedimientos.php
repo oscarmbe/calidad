@@ -13,7 +13,6 @@ class CreateProcedimientos extends CreateRecord
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['user_id'] = auth()->id();
-        $data['pdf_path'] = 'ruta_prueba';
         $data['estatus_procedimiento_id'] = 1;
         
         return $data;
